@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class AccessLogger {
-    private final List<LogEntry> logs = new ArrayList<>();
+    private final List<LogEntry> logs = Collections.synchronizedList(new ArrayList<>());
 
     public void log(LogEntry entry) {
         logs.add(entry);
